@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Young Entrepreneurs · Jóvenes Emprendedores</title>
+<style>
+  :root{
+    --paper:#faf6ee;
+    --ink:#4a3b2e;
+    --ink-soft:#7a6a58;
+    --rose:#d9a09a;
+    --peach:#e8c39a;
+    --gold:#d9b96a;
+    --sage:#a8bca0;
+    --sky:#a9c0cc;
+    --lilac:#bfa8c4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:Georgia,'Palatino Linotype',Palatino,serif;
+    background:var(--paper);
+    color:var(--ink);
+    overflow:hidden;
+  }
+  /* soft watercolor wash background */
+  .wash{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 50% at 12% 8%, rgba(217,160,154,.18), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 90% 15%, rgba(217,185,106,.16), transparent 70%),
+      radial-gradient(ellipse 65% 55% at 85% 90%, rgba(168,188,160,.18), transparent 70%),
+      radial-gradient(ellipse 50% 45% at 8% 92%, rgba(169,192,204,.15), transparent 70%);
+  }
+  .stage{
+    position:relative;z-index:1;height:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:48px 64px 84px;
+  }
+  .slide{
+    width:min(880px,100%);
+    text-align:center;
+    animation:fadein .45s ease;
+  }
+  @keyframes fadein{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .lesson-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:72px;height:72px;border-radius:50%;
+    font-size:26px;font-weight:bold;color:#fff;
+    margin-bottom:22px;
+    box-shadow:0 4px 14px rgba(74,59,46,.18);
+  }
+  .kicker{
+    font-size:14px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:10px;
+  }
+  h1.topic{
+    font-size:clamp(28px,4.2vw,44px);
+    font-weight:normal;font-style:italic;
+    line-height:1.2;margin-bottom:30px;
+  }
+  .theory{
+    font-size:clamp(16px,2vw,20px);
+    line-height:1.65;color:var(--ink);
+    max-width:680px;margin:0 auto 34px;
+  }
+  .project{
+    max-width:620px;margin:0 auto;
+    padding:22px 30px;
+    border-radius:28px 22px 30px 24px;
+    background:rgba(255,255,255,.55);
+    box-shadow:0 2px 12px rgba(74,59,46,.08);
+    border:1.5px solid rgba(74,59,46,.10);
+  }
+  .project .label{
+    font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:8px;
+  }
+  .project .text{font-size:clamp(15px,1.9vw,18px);line-height:1.55;}
+
+  /* cover & divider slides */
+  .cover h1{
+    font-size:clamp(40px,6vw,64px);font-weight:normal;font-style:italic;
+    line-height:1.15;margin-bottom:18px;
+  }
+  .cover .sub{font-size:clamp(17px,2.2vw,22px);color:var(--ink-soft);line-height:1.6;}
+  .cover .seedline{font-size:34px;margin-bottom:26px;letter-spacing:.35em;}
+  .divider h1{
+    font-size:clamp(34px,5vw,52px);font-weight:normal;font-style:italic;margin-bottom:16px;
+  }
+  .divider .sub{font-size:clamp(16px,2vw,20px);color:var(--ink-soft);line-height:1.65;max-width:640px;margin:0 auto;}
+
+  /* controls */
+  .langbtn{
+    position:fixed;top:26px;right:30px;z-index:5;
+    font-family:inherit;font-size:15px;letter-spacing:.08em;
+    padding:10px 22px;border-radius:999px;cursor:pointer;
+    border:1.5px solid rgba(74,59,46,.25);
+    background:rgba(255,255,255,.7);color:var(--ink);
+    transition:all .2s;
+  }
+  .langbtn:hover{background:#fff;box-shadow:0 3px 10px rgba(74,59,46,.15);}
+  .nav{
+    position:fixed;bottom:24px;left:0;right:0;z-index:5;
+    display:flex;align-items:center;justify-content:center;gap:26px;
+  }
+  .nav button{
+    width:48px;height:48px;border-radius:50%;cursor:pointer;
+    border:1.5px solid rgba(74,59,46,.25);
+    background:rgba(255,255,255,.7);color:var(--ink);
+    font-size:20px;font-family:inherit;
+    transition:all .2s;
+  }
+  .nav button:hover{background:#fff;box-shadow:0 3px 10px rgba(74,59,46,.15);}
+  .counter{font-size:14px;color:var(--ink-soft);letter-spacing:.1em;min-width:80px;text-align:center;}
+  .progress{
+    position:fixed;top:0;left:0;height:4px;z-index:6;
+    background:linear-gradient(90deg,var(--rose),var(--gold),var(--sage));
+    transition:width .3s ease;border-radius:0 4px 4px 0;
+  }
+
+  /* ---- mobile ---- */
+  @media (max-width:640px){
+    .stage{padding:64px 20px 96px;align-items:flex-start;overflow-y:auto;}
+    .slide{margin:auto 0;}
+    .lesson-num{width:54px;height:54px;font-size:20px;margin-bottom:14px;}
+    .kicker{font-size:11.5px;margin-bottom:8px;}
+    h1.topic{font-size:24px;margin-bottom:18px;}
+    .theory{font-size:15.5px;line-height:1.55;margin-bottom:20px;}
+    .project{padding:16px 18px;}
+    .project .text{font-size:14.5px;}
+    .cover h1{font-size:34px;}
+    .cover .sub{font-size:16px;}
+    .cover .seedline{font-size:24px;margin-bottom:18px;}
+    .divider h1{font-size:27px;}
+    .divider .sub{font-size:15.5px;}
+    .langbtn{top:14px;right:14px;padding:8px 16px;font-size:13.5px;}
+    .nav{bottom:14px;gap:16px;}
+    .nav button{width:52px;height:52px;font-size:22px;}
+    .counter{font-size:12.5px;min-width:60px;}
+  }
+  @media (max-height:480px) and (orientation:landscape){
+    .stage{padding:40px 24px 70px;overflow-y:auto;align-items:flex-start;}
+    .lesson-num{width:44px;height:44px;font-size:17px;margin-bottom:8px;}
+    h1.topic{font-size:21px;margin-bottom:10px;}
+    .theory{font-size:14px;margin-bottom:12px;}
+    .nav{bottom:8px;}
+    .nav button{width:42px;height:42px;}
+  }
+</style>
+</head>
+<body>
+<div class="wash"></div>
+<div class="progress" id="progress"></div>
+<button class="langbtn" id="langbtn" onclick="toggleLang()">Español</button>
+<div class="stage"><div class="slide" id="slide"></div></div>
+<div class="nav">
+  <button onclick="go(-1)" aria-label="previous">‹</button>
+  <span class="counter" id="counter"></span>
+  <button onclick="go(1)" aria-label="next">›</button>
+</div>
+
+<script>
+const palette = ['#d9a09a','#d9b96a','#a8bca0','#a9c0cc','#bfa8c4','#e8c39a'];
+
+const ui = {
+  en:{lesson:'Lesson', project:'Home Project', sem:'Semester', toggle:'Español',
+      of:'of'},
+  es:{lesson:'Clase', project:'Proyecto en Casa', sem:'Semestre', toggle:'English',
+      of:'de'}
+};
+
+const slides = [
+{type:'cover',
+ en:{title:'Young Entrepreneurs', sub:'A year of building, selling and presenting · Ages 12–14 · 34 lessons · September – June'},
+ es:{title:'Jóvenes Emprendedores', sub:'Un año de crear, vender y presentar · 12–14 años · 34 clases · Septiembre – Junio'}},
+
+{type:'divider', label:'I',
+ en:{title:'Semester One · My Mini-Venture', sub:'Each student discovers a problem, builds a small product, and sells it for real at Demo Day 1. Every week: a short home project, fieldwork, and practice presenting.'},
+ es:{title:'Semestre Uno · Mi Mini-Emprendimiento', sub:'Cada estudiante descubre un problema, crea un producto pequeño y lo vende de verdad en el Demo Day 1. Cada semana: un proyecto corto en casa, trabajo de campo y práctica de presentación.'}},
+
+{n:1,
+ en:{topic:'Unpacking the Word "Entrepreneurship"',
+     theory:'What is an entrepreneur, really? We break the big word into its parts and discover that entrepreneurship is a way of seeing the world: noticing opportunities and creating value for others.',
+     project:'Interview an entrepreneur from your family or neighborhood: why did they start, and what was hard?'},
+ es:{topic:'Descifrando la Palabra "Emprendimiento"',
+     theory:'¿Qué es realmente un emprendedor? Desarmamos la gran palabra en sus partes y descubrimos que emprender es una forma de ver el mundo: notar oportunidades y crear valor para otros.',
+     project:'Entrevista a un emprendedor de tu familia o colonia: ¿por qué empezó y qué fue lo difícil?'}},
+
+{n:2,
+ en:{topic:'Problem Hunting',
+     theory:'Every business in history began with a problem someone decided to solve. Observation is the entrepreneur’s first tool — we train our eyes to spot what bothers people.',
+     project:'Keep a problem journal: write down 10 problems you notice at home, at school or in your neighborhood.'},
+ es:{topic:'Cazadores de Problemas',
+     theory:'Todo negocio en la historia comenzó con un problema que alguien decidió resolver. La observación es la primera herramienta del emprendedor: entrenamos la mirada para notar lo que molesta a la gente.',
+     project:'Lleva un diario de problemas: anota 10 problemas que veas en casa, en la escuela o en tu colonia.'}},
+
+{n:3,
+ en:{topic:'What Is Money — and Who Needs It?',
+     theory:'We play a barter game in class and feel why trading without money is so hard. Then: how money evolved from shells and coins to digital pesos — and why money is really built on trust.',
+     project:'Barter experiment: get something you want this week without using any money. Document how you did it.'},
+ es:{topic:'¿Qué Es el Dinero y Quién Lo Necesita?',
+     theory:'Jugamos al trueque en clase y sentimos por qué intercambiar sin dinero es tan difícil. Luego: cómo el dinero evolucionó de conchas y monedas a pesos digitales, y por qué el dinero se basa en la confianza.',
+     project:'Experimento de trueque: consigue algo que quieras esta semana sin usar dinero. Documenta cómo lo lograste.'}},
+
+{n:4,
+ en:{topic:'How the Economy Works',
+     theory:'Half the class sells, half buys — and we watch prices move in our own mini-market. Supply and demand in theory, and how it really looks every day in the mercado.',
+     project:'Compare the price of one product in 3 different places. Why isn’t the price the same? Present your theory.'},
+ es:{topic:'Cómo Funciona la Economía',
+     theory:'La mitad del grupo vende y la otra mitad compra: vemos cómo se mueven los precios en nuestro propio mini-mercado. Oferta y demanda en teoría, y cómo se ve cada día en el mercado real.',
+     project:'Compara el precio de un producto en 3 lugares distintos. ¿Por qué no es igual? Presenta tu teoría.'}},
+
+{n:5,
+ en:{topic:'The Customer Comes First',
+     theory:'Entrepreneurs don’t guess — they listen. We learn empathy as a business tool and practice asking open questions that reveal what people truly need, not what we assume.',
+     project:'Interview 5 people you know (family first!) about one problem from your journal. Use the question script from class.'},
+ es:{topic:'El Cliente Primero',
+     theory:'Los emprendedores no adivinan: escuchan. Aprendemos la empatía como herramienta de negocio y practicamos preguntas abiertas que revelan lo que la gente realmente necesita.',
+     project:'Entrevista a 5 personas que conozcas (¡primero la familia!) sobre un problema de tu diario. Usa el guion de preguntas de la clase.'}},
+
+{n:6,
+ en:{topic:'Ideation — Quantity Before Quality',
+     theory:'Creativity is not a gift, it’s a muscle. We learn brainstorming rules: wild ideas welcome, no judging, build on others — because the 18th idea is often better than the 1st.',
+     project:'Generate 20 ideas that solve your problem. Choose one and explain why you picked it.'},
+ es:{topic:'Ideación — Cantidad Antes que Calidad',
+     theory:'La creatividad no es un don, es un músculo. Aprendemos las reglas de la lluvia de ideas: ideas locas bienvenidas, sin juzgar, construir sobre las de otros — porque la idea 18 suele ser mejor que la primera.',
+     project:'Genera 20 ideas que resuelvan tu problema. Elige una y explica por qué la escogiste.'}},
+
+{n:7,
+ en:{topic:'The Value Proposition',
+     theory:'Why would anyone pay for this? We learn the difference between a feature ("it’s blue") and a benefit ("it saves you time") — and how to say our value in one clear sentence.',
+     project:'Write your value sentence and test it on 5 people. Did they understand it? Would they want it?'},
+ es:{topic:'La Propuesta de Valor',
+     theory:'¿Por qué alguien pagaría por esto? Aprendemos la diferencia entre una característica ("es azul") y un beneficio ("te ahorra tiempo"), y cómo decir nuestro valor en una sola frase clara.',
+     project:'Escribe tu frase de valor y pruébala con 5 personas. ¿La entendieron? ¿Lo querrían?'}},
+
+{n:8,
+ en:{topic:'The Value Chain',
+     theory:'Every product travels a journey: raw material, production, transport, store, customer. Each link adds value — and cost. Understanding the chain shows us where money is made.',
+     project:'Pick a familiar product (a taco, a soda) and map its full journey from raw material to your hands.'},
+ es:{topic:'La Cadena de Valor',
+     theory:'Todo producto hace un viaje: materia prima, producción, transporte, tienda, cliente. Cada eslabón agrega valor — y costo. Entender la cadena nos muestra dónde se gana el dinero.',
+     project:'Elige un producto conocido (un taco, un refresco) y dibuja su viaje completo desde la materia prima hasta tus manos.'}},
+
+{n:9,
+ en:{topic:'Prototype — Build Cheap, Build Fast',
+     theory:'An MVP is not a perfect product — it’s the fastest way to answer a question: "would anyone want this?" We learn to build with paper, cardboard and simple materials before spending money.',
+     project:'Build a first prototype of your idea from simple materials. Bring it to class!'},
+ es:{topic:'Prototipo — Barato y Rápido',
+     theory:'Un MVP no es un producto perfecto: es la forma más rápida de responder una pregunta: "¿alguien querría esto?". Aprendemos a construir con papel, cartón y materiales simples antes de gastar dinero.',
+     project:'Construye un primer prototipo de tu idea con materiales simples. ¡Tráelo a clase!'}},
+
+{n:10,
+ en:{topic:'Failure & Iteration',
+     theory:'Every great entrepreneur failed first — the trick is failing fast and learning faster. We learn to receive feedback as a gift instead of an insult, and to improve version by version.',
+     project:'Test your prototype with 3 users. Write down what confused them — and build version 2.'},
+ es:{topic:'Fracaso e Iteración',
+     theory:'Todo gran emprendedor fracasó primero: el truco es fracasar rápido y aprender más rápido. Aprendemos a recibir retroalimentación como un regalo y a mejorar versión tras versión.',
+     project:'Prueba tu prototipo con 3 usuarios. Anota qué los confundió — y construye la versión 2.'}},
+
+{n:11,
+ en:{topic:'Pricing & Costs',
+     theory:'What does it really cost you to make one unit? We discover the difference between cost, price and value — and calculate how much profit hides (or doesn’t!) in each sale.',
+     project:'Calculate your unit cost, set a price, and show how much you earn per sale. Defend your price!'},
+ es:{topic:'Precios y Costos',
+     theory:'¿Cuánto te cuesta realmente hacer una unidad? Descubrimos la diferencia entre costo, precio y valor, y calculamos cuánta ganancia se esconde (¡o no!) en cada venta.',
+     project:'Calcula tu costo por unidad, fija un precio y muestra cuánto ganas por venta. ¡Defiende tu precio!'}},
+
+{n:12,
+ en:{topic:'Marketing I — Message & Audience',
+     theory:'Marketing is not shouting louder — it’s saying the right thing to the right person. We learn to define our audience and craft a message that earns attention.',
+     project:'Create a poster or social post for your product. Show it to 5 people: do they get it in 5 seconds?'},
+ es:{topic:'Marketing I — Mensaje y Audiencia',
+     theory:'El marketing no es gritar más fuerte: es decir lo correcto a la persona correcta. Aprendemos a definir nuestra audiencia y crear un mensaje que se gane la atención.',
+     project:'Crea un cartel o publicación para tu producto. Muéstralo a 5 personas: ¿lo entienden en 5 segundos?'}},
+
+{n:13,
+ en:{topic:'Sales I — The First Pitch',
+     theory:'Selling is not tricking — it’s helping someone solve their problem. We learn the structure of a simple pitch: the problem, the solution, the price, the ask.',
+     project:'Try to sell your product to 3 people (family and friends count!). Record what worked and what didn’t.'},
+ es:{topic:'Ventas I — El Primer Pitch',
+     theory:'Vender no es engañar: es ayudar a alguien a resolver su problema. Aprendemos la estructura de un pitch simple: el problema, la solución, el precio, la petición.',
+     project:'Intenta vender tu producto a 3 personas (¡familia y amigos cuentan!). Anota qué funcionó y qué no.'}},
+
+{n:14,
+ en:{topic:'Getting Paid — Collections',
+     theory:'A sale isn’t finished until the money is in your hand. We learn why businesses track every peso, how to record income and expenses, and what happens when customers don’t pay.',
+     project:'Set up your cash box: a simple notebook tracking every sale, every cost, every peso in and out.'},
+ es:{topic:'Cobrar — La Cobranza',
+     theory:'Una venta no termina hasta que el dinero está en tu mano. Aprendemos por qué los negocios registran cada peso, cómo anotar ingresos y gastos, y qué pasa cuando los clientes no pagan.',
+     project:'Arma tu caja: un cuaderno simple que registre cada venta, cada costo, cada peso que entra y sale.'}},
+
+{n:15,
+ en:{topic:'Preparing the Big Pitch',
+     theory:'A great pitch is a story: a hero (the customer), a villain (the problem), and a rescue (your product). We learn storytelling structure and the basics of stage presence.',
+     project:'Prepare your 3-minute Demo Day pitch — in Spanish or English — and rehearse it in front of a mirror and one adult.'},
+ es:{topic:'Preparando el Gran Pitch',
+     theory:'Un gran pitch es una historia: un héroe (el cliente), un villano (el problema) y un rescate (tu producto). Aprendemos la estructura narrativa y las bases de la presencia escénica.',
+     project:'Prepara tu pitch de 3 minutos para el Demo Day — en español o inglés — y ensáyalo frente al espejo y a un adulto.'}},
+
+{n:16, special:'★',
+ en:{topic:'Demo Day 1 — The Real Market',
+     theory:'The market is the only true judge. Today we sell for real: real products, real customers, real money. Everything we learned this semester meets reality.',
+     project:'No homework — today you sell! Bring your product, your price list and your courage.'},
+ es:{topic:'Demo Day 1 — El Mercado Real',
+     theory:'El mercado es el único juez verdadero. Hoy vendemos de verdad: productos reales, clientes reales, dinero real. Todo lo aprendido este semestre se encuentra con la realidad.',
+     project:'Sin tarea — ¡hoy vendes! Trae tu producto, tu lista de precios y tu valentía.'}},
+
+{n:17,
+ en:{topic:'Retrospective — What Did the Market Teach Us?',
+     theory:'Experience becomes learning only through reflection. We analyze our results: what sold, what didn’t and why — and decide together what to do with our profits.',
+     project:'Write a one-page personal report: my numbers, my surprise, my lesson, and what I’d do differently.'},
+ es:{topic:'Retrospectiva — ¿Qué Nos Enseñó el Mercado?',
+     theory:'La experiencia se vuelve aprendizaje solo con la reflexión. Analizamos resultados: qué se vendió, qué no y por qué — y decidimos juntos qué hacer con las ganancias.',
+     project:'Escribe un reporte personal de una página: mis números, mi sorpresa, mi lección y qué haría diferente.'}},
+
+{type:'divider', label:'II',
+ en:{title:'Semester Two · A Real Company, Together', sub:'Students form companies in teams, build a real product or service, and run a full business — ending with Demo Day 2: a sales fair and a pitch in front of judges.'},
+ es:{title:'Semestre Dos · Una Empresa Real, en Equipo', sub:'Los estudiantes forman empresas en equipos, crean un producto o servicio real y manejan un negocio completo — terminando con el Demo Day 2: una feria de ventas y un pitch frente a jueces.'}},
+
+{n:18,
+ en:{topic:'Founding a Company — Solo or Team?',
+     theory:'In the past, building a company demanded a team — no one could do it all alone. Today, AI lets a single founder do the work of many. We explore the strengths of each path, discover our own strengths, and choose roles for our company.',
+     project:'Write your founders’ agreement: company name, each member’s role and strengths — and which tasks you’ll hand to AI instead of a person.'},
+ es:{topic:'Fundar una Empresa — ¿Solo o en Equipo?',
+     theory:'En el pasado, crear una empresa exigía un equipo: nadie podía hacerlo todo solo. Hoy, la IA permite que un solo fundador haga el trabajo de muchos. Exploramos las fortalezas de cada camino, descubrimos nuestras propias fortalezas y elegimos roles para nuestra empresa.',
+     project:'Escriban su acuerdo de fundadores: nombre de la empresa, rol y fortalezas de cada integrante — y qué tareas le darán a la IA en lugar de a una persona.'}},
+
+{n:19,
+ en:{topic:'Market & Competitor Research',
+     theory:'Before you play, know the field. We learn to study competitors honestly: what they do well, what they miss — and find the open space where our company can be different.',
+     project:'Map 3 real competitors of your company. What do they charge? What do customers complain about?'},
+ es:{topic:'Investigación de Mercado y Competencia',
+     theory:'Antes de jugar, conoce la cancha. Aprendemos a estudiar a la competencia con honestidad: qué hacen bien, qué les falta — y encontramos el espacio libre donde nuestra empresa puede ser diferente.',
+     project:'Mapeen 3 competidores reales de su empresa. ¿Cuánto cobran? ¿De qué se quejan sus clientes?'}},
+
+{n:20,
+ en:{topic:'AI — The Young Entrepreneur’s Tool',
+     theory:'Today’s entrepreneurs work with AI as a partner: research, design, writing, planning. We learn the golden rule — the entrepreneur directs, the tool executes, and thinking stays ours.',
+     project:'Use an AI tool for one real business task (logo draft, market research, slogan ideas) and present: what did it do well? Where did you have to correct it?'},
+ es:{topic:'IA — La Herramienta del Joven Emprendedor',
+     theory:'Los emprendedores de hoy trabajan con la IA como socia: investigación, diseño, redacción, planeación. Aprendemos la regla de oro: el emprendedor dirige, la herramienta ejecuta, y el pensamiento sigue siendo nuestro.',
+     project:'Usa una herramienta de IA para una tarea real del negocio (borrador de logo, investigación, ideas de eslogan) y presenta: ¿qué hizo bien? ¿Dónde tuviste que corregirla?'}},
+
+{n:21,
+ en:{topic:'The Business Model — Four Questions',
+     theory:'Every company answers four questions: Who is the customer? What is their problem? What do we offer? How do we earn? If one answer is weak, the business wobbles.',
+     project:'Answer the four questions for your company on one page. Test your answers on two adults.'},
+ es:{topic:'El Modelo de Negocio — Cuatro Preguntas',
+     theory:'Toda empresa responde cuatro preguntas: ¿Quién es el cliente? ¿Cuál es su problema? ¿Qué ofrecemos? ¿Cómo ganamos? Si una respuesta es débil, el negocio se tambalea.',
+     project:'Respondan las cuatro preguntas de su empresa en una página. Prueben sus respuestas con dos adultos.'}},
+
+{n:22,
+ en:{topic:'Branding — Name, Logo, Story',
+     theory:'A brand is a promise people remember. We learn how colors, names and stories create feeling — and why consistency builds trust over time.',
+     project:'Design your logo and packaging (by hand or with AI). Tell the story behind your brand in 3 sentences.'},
+ es:{topic:'Marca — Nombre, Logo, Historia',
+     theory:'Una marca es una promesa que la gente recuerda. Aprendemos cómo los colores, nombres e historias crean emociones, y por qué la consistencia construye confianza con el tiempo.',
+     project:'Diseñen su logo y empaque (a mano o con IA). Cuenten la historia detrás de su marca en 3 frases.'}},
+
+{n:23,
+ en:{topic:'Production & Operations',
+     theory:'Now we build our own value chain: materials, production steps, quality, timing. We learn that a great product delivered late or broken is not a great product.',
+     project:'Write your production plan: materials list, costs, who does what, and how many units you can make per week.'},
+ es:{topic:'Producción y Operaciones',
+     theory:'Ahora construimos nuestra propia cadena de valor: materiales, pasos de producción, calidad, tiempos. Aprendemos que un gran producto entregado tarde o roto no es un gran producto.',
+     project:'Escriban su plan de producción: lista de materiales, costos, quién hace qué y cuántas unidades pueden hacer por semana.'}},
+
+{n:24,
+ en:{topic:'Marketing II — Digital & Social',
+     theory:'Where does your customer’s attention live? We learn how digital channels work, what makes content spread, and how to choose the one channel that fits our audience.',
+     project:'Plan a mini-campaign for your company: 3 posts with text and images (publishing optional — planning required).'},
+ es:{topic:'Marketing II — Digital y Redes',
+     theory:'¿Dónde vive la atención de tu cliente? Aprendemos cómo funcionan los canales digitales, qué hace que el contenido se comparta, y cómo elegir el canal que mejor le queda a nuestra audiencia.',
+     project:'Planeen una mini-campaña: 3 publicaciones con texto e imágenes (publicar es opcional — planear es obligatorio).'}},
+
+{n:25,
+ en:{topic:'Sales II — Objections & Negotiation',
+     theory:'"It’s too expensive." "I’ll think about it." Every seller hears these — we learn to welcome objections, answer them honestly, and negotiate so both sides win.',
+     project:'Field practice in pairs (with an adult nearby): offer your product to people you don’t know, using your script. Log every answer you got.'},
+ es:{topic:'Ventas II — Objeciones y Negociación',
+     theory:'"Está muy caro." "Lo voy a pensar." Todo vendedor las escucha: aprendemos a recibir objeciones con gusto, responderlas con honestidad y negociar para que ambos lados ganen.',
+     project:'Práctica de campo en parejas (con un adulto cerca): ofrezcan su producto a personas desconocidas usando su guion. Registren cada respuesta.'}},
+
+{n:26,
+ en:{topic:'Money Management — Budget & P&L',
+     theory:'Companies die from running out of cash, not from bad ideas. We learn to build a simple budget, read a profit & loss statement, and track who owes us money.',
+     project:'Build your company’s simple financial report: money in, money out, what’s left — and your Demo Day budget.'},
+ es:{topic:'Manejo del Dinero — Presupuesto y Resultados',
+     theory:'Las empresas mueren por quedarse sin efectivo, no por malas ideas. Aprendemos a hacer un presupuesto simple, leer un estado de resultados y rastrear quién nos debe dinero.',
+     project:'Hagan el reporte financiero simple de su empresa: entradas, salidas, lo que queda — y su presupuesto para el Demo Day.'}},
+
+{n:27,
+ en:{topic:'Managing the Sales Effort',
+     theory:'Hope is not a strategy. We learn to set sales targets, split territories and roles, track progress daily — and adjust when the numbers tell us to.',
+     project:'Build your Demo Day sales plan: target in pesos, units needed, who sells where, and a daily checklist.'},
+ es:{topic:'Gestión del Esfuerzo de Ventas',
+     theory:'La esperanza no es una estrategia. Aprendemos a fijar metas de venta, repartir territorios y roles, medir el avance diario — y ajustar cuando los números lo piden.',
+     project:'Armen su plan de ventas para el Demo Day: meta en pesos, unidades necesarias, quién vende dónde y una lista diaria.'}},
+
+{n:28,
+ en:{topic:'Social Entrepreneurship — Business That Does Good',
+     theory:'The best companies solve real problems for people and planet. We meet businesses that earn money and create impact, connected to the world’s Global Goals (SDGs).',
+     project:'Define your company’s impact: which problem in your community does it touch, and how could you measure the good you do?'},
+ es:{topic:'Emprendimiento Social — Negocios que Hacen el Bien',
+     theory:'Las mejores empresas resuelven problemas reales de las personas y del planeta. Conocemos negocios que ganan dinero y generan impacto, conectados a los Objetivos Globales (ODS).',
+     project:'Definan el impacto de su empresa: ¿qué problema de su comunidad toca, y cómo medirían el bien que hacen?'}},
+
+{n:29,
+ en:{topic:'Deciding with Data',
+     theory:'Numbers tell stories — if you know how to listen. We analyze our own data from Demo Day 1: what sold best, at what hour, at what price — and let evidence guide our next moves.',
+     project:'Analyze your Semester One numbers and present one decision your company is changing because of the data.'},
+ es:{topic:'Decidir con Datos',
+     theory:'Los números cuentan historias, si sabes escucharlas. Analizamos nuestros propios datos del Demo Day 1: qué se vendió mejor, a qué hora, a qué precio — y dejamos que la evidencia guíe los próximos pasos.',
+     project:'Analicen sus números del primer semestre y presenten una decisión que su empresa cambiará gracias a los datos.'}},
+
+{n:30,
+ en:{topic:'Demo Day Logistics',
+     theory:'Big events are won in the preparation. We plan inventory, the stand, the price list, change money, and roles — operations under pressure, just like real companies before a launch.',
+     project:'Prepare your inventory and stand plan: how many units, how displayed, who stands where, what can go wrong?'},
+ es:{topic:'Logística del Demo Day',
+     theory:'Los grandes eventos se ganan en la preparación. Planeamos inventario, el puesto, la lista de precios, el cambio y los roles: operaciones bajo presión, como las empresas reales antes de un lanzamiento.',
+     project:'Preparen su inventario y plan del puesto: cuántas unidades, cómo se exhiben, quién va dónde, ¿qué puede salir mal?'}},
+
+{n:31,
+ en:{topic:'Pitch Training — The Dress Rehearsal',
+     theory:'Confidence comes from repetition, not talent. We rehearse the full pitch in front of the class, learn to manage nerves, and polish our opening and closing lines.',
+     project:'Full dress rehearsal at home: pitch + product demo, timed, in front of at least two people.'},
+ es:{topic:'Entrenamiento de Pitch — El Ensayo General',
+     theory:'La confianza viene de la repetición, no del talento. Ensayamos el pitch completo frente al grupo, aprendemos a manejar los nervios y pulimos nuestras frases de apertura y cierre.',
+     project:'Ensayo general en casa: pitch + demostración del producto, con tiempo, frente a al menos dos personas.'}},
+
+{n:32, special:'★',
+ en:{topic:'Demo Day 2 — Fair & Final Pitch',
+     theory:'The grand finale: a real sales fair plus a pitch in front of a panel of judges. Real customers, real money, real applause — everything this year was building toward today.',
+     project:'No homework — today is the day. Bring everything you’ve got.'},
+ es:{topic:'Demo Day 2 — Feria y Pitch Final',
+     theory:'El gran final: una feria de ventas real más un pitch frente a un panel de jueces. Clientes reales, dinero real, aplausos reales — todo el año nos preparó para hoy.',
+     project:'Sin tarea — hoy es el día. Traigan todo lo que tienen.'}},
+
+{n:33,
+ en:{topic:'Closing the Books',
+     theory:'Every real company closes its books. We build our final profit & loss statement, compare it to our targets, and decide as founders what to do with the profit.',
+     project:'Prepare your company’s final financial report and your proposal: what should we do with our earnings?'},
+ es:{topic:'Cerrando los Libros',
+     theory:'Toda empresa real cierra sus libros. Hacemos nuestro estado de resultados final, lo comparamos con las metas y decidimos como fundadores qué hacer con la ganancia.',
+     project:'Preparen el reporte financiero final de su empresa y su propuesta: ¿qué hacemos con lo ganado?'}},
+
+{n:34,
+ en:{topic:'A Year of Entrepreneurship — Reflection & Celebration',
+     theory:'The product was never the point — the entrepreneur you became is. We reflect on the skills that stay for life: spotting problems, creating value, standing in front of a crowd.',
+     project:'Final reflection: "What I learned about myself this year" — shared in our closing celebration.'},
+ es:{topic:'Un Año de Emprendimiento — Reflexión y Celebración',
+     theory:'El producto nunca fue lo importante: lo importante es el emprendedor en que te convertiste. Reflexionamos sobre las habilidades que quedan para toda la vida: ver problemas, crear valor, pararse frente al público.',
+     project:'Reflexión final: "Lo que aprendí de mí este año" — compartida en nuestra celebración de cierre.'}},
+];
+
+let lang = 'en';
+let idx = 0;
+
+function render(){
+  const s = slides[idx];
+  const t = ui[lang];
+  const el = document.getElementById('slide');
+  const color = palette[idx % palette.length];
+
+  if(s.type === 'cover'){
+    el.innerHTML = `<div class="cover">
+      <div class="seedline">❀ ✦ ❀</div>
+      <h1>${s[lang].title}</h1>
+      <p class="sub">${s[lang].sub}</p>
+    </div>`;
+  } else if(s.type === 'divider'){
+    el.innerHTML = `<div class="divider">
+      <div class="kicker">${t.sem} ${s.label}</div>
+      <h1>${s[lang].title}</h1>
+      <p class="sub">${s[lang].sub}</p>
+    </div>`;
+  } else {
+    el.innerHTML = `
+      <div class="lesson-num" style="background:${color}">${s.special || s.n}</div>
+      <div class="kicker">${t.lesson} ${s.n} ${t.of} 34</div>
+      <h1 class="topic">${s[lang].topic}</h1>
+      <p class="theory">${s[lang].theory}</p>
+      <div class="project" style="border-color:${color}55">
+        <div class="label" style="color:${color}; filter:brightness(.75)">✿ ${t.project}</div>
+        <div class="text">${s[lang].project}</div>
+      </div>`;
+  }
+  document.getElementById('counter').textContent = `${idx+1} / ${slides.length}`;
+  document.getElementById('langbtn').textContent = t.toggle;
+  document.getElementById('progress').style.width = ((idx+1)/slides.length*100) + '%';
+}
+
+function go(d){
+  idx = Math.min(slides.length-1, Math.max(0, idx+d));
+  render();
+}
+function toggleLang(){
+  lang = lang === 'en' ? 'es' : 'en';
+  render();
+}
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key===' ') go(1);
+  if(e.key==='ArrowLeft') go(-1);
+  if(e.key.toLowerCase()==='l') toggleLang();
+});
+
+/* touch swipe for mobile */
+let touchX=null, touchY=null;
+document.addEventListener('touchstart', e=>{
+  touchX=e.touches[0].clientX; touchY=e.touches[0].clientY;
+},{passive:true});
+document.addEventListener('touchend', e=>{
+  if(touchX===null) return;
+  const dx=e.changedTouches[0].clientX-touchX;
+  const dy=e.changedTouches[0].clientY-touchY;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) go(dx<0?1:-1);
+  touchX=null; touchY=null;
+},{passive:true});
+render();
+</script>
+</body>
+</html>
